@@ -5,8 +5,8 @@ declare(strict_types=1);
 $project = dirname(__DIR__);
 $artifact = $argv[1] ?? '';
 $metadataPath = $argv[2] ?? '';
-$virion = $argv[3] ?? $project . '/virions/libRegRsp';
-$expectedDevToolsVersion = $argv[4] ?? '4.0.0';
+$virion = $argv[3] ?? $project . '/virions/ResourcePackManager';
+$expectedDevToolsVersion = $argv[4] ?? '4.1.3';
 if($artifact === '' || $metadataPath === '' || !is_file($artifact) || !is_file($metadataPath)){
 	throw new RuntimeException('Expected a PHAR and its DevTools metadata');
 }
@@ -32,7 +32,7 @@ $required = [
 	'LICENSE',
 	'src/NhanAZ/VisibleBorder/Main.php',
 	'resources/VisibleBorder Pack/manifest.json',
-	'META-INF/virions/libRegRsp/LICENSE',
+	'META-INF/virions/ResourcePackManager/LICENSE',
 ];
 foreach($required as $path){
 	if(!$phar->offsetExists($path)){
@@ -50,13 +50,13 @@ if(!is_array($manifest) || ($manifest['header']['version'] ?? null) !== [1, 0, 0
 $sourceFound = false;
 foreach(new RecursiveIteratorIterator($phar) as $file){
 	$path = $file->getPathname();
-	if(preg_match('~src/NhanAZ/VisibleBorder/_DevTools/libRegRsp_[a-f0-9]+/libRegRsp\.php$~', $path) === 1){
+	if(preg_match('~src/NhanAZ/VisibleBorder/_DevTools/ResourcePackManager_[a-f0-9]+/ResourcePackManager\.php$~', $path) === 1){
 		$sourceFound = true;
 		break;
 	}
 }
 if(!$sourceFound){
-	throw new RuntimeException('Shaded libRegRsp source is missing');
+	throw new RuntimeException('Shaded ResourcePackManager source is missing');
 }
 $normalize = static fn(string $text): string => str_replace(["\r\n", "\r"], "\n", $text);
 $pluginLicense = file_get_contents($project . '/LICENSE');
@@ -64,16 +64,16 @@ $virionLicense = file_get_contents($virion . '/LICENSE');
 if($pluginLicense === false || $normalize($phar['LICENSE']->getContent()) !== $normalize($pluginLicense)){
 	throw new RuntimeException('Plugin license differs from source');
 }
-if($virionLicense === false || $normalize($phar['META-INF/virions/libRegRsp/LICENSE']->getContent()) !== $normalize($virionLicense)){
-	throw new RuntimeException('libRegRsp license differs from source');
+if($virionLicense === false || $normalize($phar['META-INF/virions/ResourcePackManager/LICENSE']->getContent()) !== $normalize($virionLicense)){
+	throw new RuntimeException('ResourcePackManager license differs from source');
 }
-$libRegRspDependencies = array_values(array_filter(
+$resourcePackManagerDependencies = array_values(array_filter(
 	$metadata['data']['dependencies'] ?? [],
-	static fn(mixed $dependency): bool => is_array($dependency) && ($dependency['name'] ?? null) === 'libRegRsp',
+	static fn(mixed $dependency): bool => is_array($dependency) && ($dependency['name'] ?? null) === 'ResourcePackManager',
 ));
-if(count($libRegRspDependencies) !== 1 ||
-	($libRegRspDependencies[0]['version'] ?? null) !== '1.0.6' ||
-	($libRegRspDependencies[0]['antigen'] ?? null) !== 'NhanAZ\\libRegRsp'){
-	throw new RuntimeException('Unexpected libRegRsp version');
+if(count($resourcePackManagerDependencies) !== 1 ||
+	($resourcePackManagerDependencies[0]['version'] ?? null) !== '2.0.0' ||
+	($resourcePackManagerDependencies[0]['antigen'] ?? null) !== 'AxolotlBucketLabs\\ResourcePackManager'){
+	throw new RuntimeException('Unexpected ResourcePackManager version');
 }
 echo "VisibleBorder PHAR verification passed\n";

@@ -16,18 +16,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out VisibleBorder
-        uses: actions/checkout@v7.0.1
-
-      - name: Check out pinned libRegRsp
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: NhanAZ-Libraries/libRegRsp
-          ref: b38f41486a4a9fb9e4691cc8ff490b62ae34a4d4 # libRegRsp v1.0.6
-          path: virions/libRegRsp
+          persist-credentials: false
+
+      - name: Check out ResourcePackManager v2.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AxolotlBucketLabs/ResourcePackManager
+          ref: 926b6a9ef1993e6445abb09d6db14f11867ae027 # ResourcePackManager v2.0.0
+          path: virions/ResourcePackManager
           persist-credentials: false
 
       - name: Check out Axolotl-PM source for PHPStan
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: axolotl-pm/PocketMine-MP
           ref: e881fc1bc1c401545baf6bd1f824e41ff3f57bd1
@@ -35,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Check out Axolotl-PM PHP setup helper
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: axolotl-pm/setup-php-action
           ref: b8c3f9add4f2ad4a5e2624a1112aba899ee8db0e
@@ -55,24 +57,25 @@ jobs:
 
       - name: Build PHAR and analyze at PHPStan level max
         id: build
-        uses: AxolotlBucketLabs/DevTools@latest
+        uses: AxolotlBucketLabs/DevTools@ced366aefd00f3023100319bb69bc1d650a91ccc # v4.1.3
         with:
           project: .
           virions: virions
           output: build
           phpstan: max
           phpstan-server: .devtools-dependencies/axolotl-pm
+          phpstan-paths: virions/ResourcePackManager/src
 
       - name: Verify PHAR and dependency licenses
         env:
           PHAR_PATH: ${{ steps.build.outputs.phar }}
           BUILD_METADATA: ${{ steps.build.outputs.metadata }}
         run: |
-          php tools/verify-build.php "$PHAR_PATH" "$BUILD_METADATA" virions/libRegRsp
+          php tools/verify-build.php "$PHAR_PATH" "$BUILD_METADATA" virions/ResourcePackManager
           cp "$BUILD_METADATA" build/devtools-build.json
 
       - name: Upload PHAR from this commit
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.build.outputs.plugin-name }}-${{ github.sha }}
           path: |

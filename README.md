@@ -11,13 +11,13 @@ Visible world borders for Axolotl-PM with optional crossing enforcement
 ## Requirements
 
 - Axolotl-PM with plugin API 5.0.0. The exact tested server revision is pinned in the [build workflow](.github/workflows/build.yml).
-- PHP 8.1 or later with the extensions required by Axolotl-PM, including `zip`.
+- PHP 8.4 or later with the extensions required by Axolotl-PM, including `zip`.
 - A Bedrock client that accepts the bundled resource pack to see the border.
 - On Axolotl-PM API builds without a runtime setter for resource requirements, set `force_resources: true` in `resource_packs/resource_packs.yml` before starting the server.
 
-The published PHAR bundles its library dependency, so installing libRegRsp separately is unnecessary. Current source builds use the version declared in [devtools.yml](devtools.yml).
+The PHAR bundles ResourcePackManager. Installing a separate runtime plugin is not required.
 
-The existing release PHAR has only been runtime-tested on its recorded Axolotl-PM release. Current source builds use libRegRsp 1.0.6; server behavior at the declared API floor has not yet been runtime-tested for this plugin.
+The existing release PHAR has only been runtime-tested on its recorded Axolotl-PM release. Current source builds use ResourcePackManager 2.0.0.
 
 ## Installation
 
@@ -69,9 +69,9 @@ See [VisibleBorderAPI.php](src/NhanAZ/VisibleBorder/api/VisibleBorderAPI.php) fo
 
 ## Building with DevTools
 
-This repository declares libRegRsp `^1.0.6` in `devtools.yml`. CI checks out libRegRsp and Axolotl-PM source at pinned commits, analyzes the plugin at PHPStan level max, builds a standalone PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), verifies dependency licenses and uploads the result. The workflow uses the maintained DevTools latest channel.
+This repository declares ResourcePackManager `^2.0.0` in `devtools.yml`. CI checks out that virion and Axolotl-PM source at pinned commits, analyzes the plugin at PHPStan level max, builds a standalone PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), verifies dependency licenses and uploads the result.
 
-For a local build, place libRegRsp source at `virions/libRegRsp` and run:
+For a local build, check out ResourcePackManager v2.0.0 at `virions/ResourcePackManager` and run:
 
 ```sh
 php -d phar.readonly=0 path/to/DevTools/bin/devtools.php build --project=. --virions=virions --out=build
@@ -85,4 +85,4 @@ Version 1.0.1 keeps the existing command names, permissions and border data path
 
 ## License and support
 
-VisibleBorder source and its bundled resource pack are distributed under the [MIT License](LICENSE). libRegRsp is separately licensed under LGPL-3.0-or-later, and its license is included in the PHAR. The repository history identifies NhanAZ as the human source contributor. For support, use [NhanAZ Discord](https://discord.gg/j2X83ujT6c) or open a GitHub issue.
+VisibleBorder source and its bundled resource pack are distributed under the [MIT License](LICENSE). ResourcePackManager is separately licensed under LGPL-3.0-or-later, and its license is included in the PHAR. For support, use [NhanAZ Discord](https://discord.gg/j2X83ujT6c) or open a GitHub issue.
