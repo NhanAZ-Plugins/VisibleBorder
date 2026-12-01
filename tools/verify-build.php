@@ -72,7 +72,7 @@ $resourcePackManagerDependencies = array_values(array_filter(
 	static fn(mixed $dependency): bool => is_array($dependency) && ($dependency['name'] ?? null) === 'ResourcePackManager',
 ));
 if(count($resourcePackManagerDependencies) !== 1 ||
-	($resourcePackManagerDependencies[0]['version'] ?? null) !== '2.0.0' ||
+	($resourcePackManagerDependencies[0]['version'] ?? null) !== '2.1.0' ||
 	($resourcePackManagerDependencies[0]['antigen'] ?? null) !== 'AxolotlBucketLabs\\ResourcePackManager'){
 	throw new RuntimeException('Unexpected ResourcePackManager version');
 }

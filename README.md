@@ -17,7 +17,7 @@ Visible world borders for Axolotl-PM with optional crossing enforcement
 
 The PHAR bundles ResourcePackManager. Installing a separate runtime plugin is not required.
 
-The existing release PHAR has only been runtime-tested on its recorded Axolotl-PM release. Current source builds use ResourcePackManager 2.0.0.
+Current source builds use ResourcePackManager 2.1.0.
 
 ## Installation
 
@@ -69,15 +69,15 @@ See [VisibleBorderAPI.php](src/NhanAZ/VisibleBorder/api/VisibleBorderAPI.php) fo
 
 ## Building with DevTools
 
-This repository declares ResourcePackManager `^2.0.0` in `devtools.yml`. CI checks out that virion and Axolotl-PM source at pinned commits, analyzes the plugin at PHPStan level max, builds a standalone PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), verifies dependency licenses and uploads the result.
+This repository declares ResourcePackManager `^2.1.0` in `devtools.yml`. CI checks out that virion and Axolotl-PM source at pinned commits, analyzes the plugin at PHPStan level max, builds a standalone PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), verifies dependency licenses and uploads the result.
 
-For a local build, check out ResourcePackManager v2.0.0 at `virions/ResourcePackManager` and run:
+For a local build, check out ResourcePackManager commit [`b8e0657`](https://github.com/AxolotlBucketLabs/ResourcePackManager/tree/b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0) at `virions/ResourcePackManager` and run:
 
 ```sh
+git clone https://github.com/AxolotlBucketLabs/ResourcePackManager virions/ResourcePackManager
+git -C virions/ResourcePackManager checkout b8e065754b92e6a98c2db7ce9a3d3182e6fce7c0
 php -d phar.readonly=0 path/to/DevTools/bin/devtools.php build --project=. --virions=virions --out=build
 ```
-
-A successful build proves packaging. A clean server boot verifies plugin loading and resource pack lifecycle. Actual rendering, entity positioning and crossing behavior still require a Bedrock client test.
 
 ## Upgrade and rollback
 

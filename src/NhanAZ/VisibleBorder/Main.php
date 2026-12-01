@@ -13,6 +13,7 @@ use NhanAZ\VisibleBorder\util\ActorIdentifierRegistrar;
 use AxolotlBucketLabs\ResourcePackManager\ResourcePackManager;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerJoinEvent;
+use pocketmine\plugin\DisablePluginException;
 use pocketmine\plugin\PluginBase;
 use pocketmine\utils\Config;
 
@@ -25,12 +26,11 @@ final class Main extends PluginBase implements Listener {
 		$this->saveResource("messages.yml");
 		$this->messages = new Config($this->getDataFolder() . "messages.yml", Config::YAML);
 
-		ActorIdentifierRegistrar::register(WorldBorderEntity::class, WorldBorderEntity::IDENTIFIER);
-
-		ResourcePackManager::compileAndRegister($this, forceRequired: true);
-		if(!$this->isEnabled()){
-			return;
+		if(!ResourcePackManager::compileAndRegister($this, forceRequired: true)){
+			throw new DisablePluginException();
 		}
+
+		ActorIdentifierRegistrar::register(WorldBorderEntity::class, WorldBorderEntity::IDENTIFIER);
 
 		$this->borderManager = new BorderManager($this);
 		VisibleBorderAPI::init($this->borderManager);
