@@ -31,7 +31,7 @@ $required = [
 	'plugin.yml',
 	'LICENSE',
 	'src/NhanAZ/VisibleBorder/Main.php',
-	'resources/VisibleBorder Pack/manifest.json',
+	'resources/VisibleBorder/manifest.json',
 	'META-INF/virions/ResourcePackManager/LICENSE',
 ];
 foreach($required as $path){
@@ -43,7 +43,7 @@ $pluginYml = $phar['plugin.yml']->getContent();
 if(preg_match('/^version:[ \t]*1\.0\.1\r?$/m', $pluginYml) !== 1){
 	throw new RuntimeException('Unexpected plugin version');
 }
-$manifest = json_decode($phar['resources/VisibleBorder Pack/manifest.json']->getContent(), true, 512, JSON_THROW_ON_ERROR);
+$manifest = json_decode($phar['resources/VisibleBorder/manifest.json']->getContent(), true, 512, JSON_THROW_ON_ERROR);
 if(!is_array($manifest) || ($manifest['header']['version'] ?? null) !== [1, 0, 0]){
 	throw new RuntimeException('Unexpected resource pack version');
 }

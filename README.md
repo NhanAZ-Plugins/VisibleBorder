@@ -48,7 +48,7 @@ The plugin creates `config.yml`, `messages.yml` and `borders.yml` in its data di
 
 `sync-interval-ticks` in `config.yml` defaults to `40`. A non-positive or invalid value falls back to `40`. Restart the server after editing configuration or messages. Set `solid` to `false` for a visual border with no crossing penalty.
 
-The resource pack is generated from `resources/VisibleBorder Pack/` and registered when the plugin starts. It is removed from the server resource stack when the plugin stops. The previous generated pack file is preserved if a new pack cannot be compiled. A resource pack failure disables the plugin so it does not run without its visual asset.
+ResourcePackManager compiles `resources/VisibleBorder/` and registers it when the plugin starts. It removes the pack from the server stack when the plugin stops. A pack failure disables the plugin so it does not run without its visual asset.
 
 ## API
 

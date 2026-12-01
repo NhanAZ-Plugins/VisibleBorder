@@ -27,7 +27,7 @@ final class Main extends PluginBase implements Listener {
 
 		ActorIdentifierRegistrar::register(WorldBorderEntity::class, WorldBorderEntity::IDENTIFIER);
 
-		ResourcePackManager::compileAndRegister($this, 'VisibleBorder Pack');
+		ResourcePackManager::compileAndRegister($this, forceRequired: true);
 		if(!$this->isEnabled()){
 			return;
 		}
