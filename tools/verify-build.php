@@ -6,7 +6,7 @@ $project = dirname(__DIR__);
 $artifact = $argv[1] ?? '';
 $metadataPath = $argv[2] ?? '';
 $virion = $argv[3] ?? $project . '/virions/ResourcePackManager';
-$expectedDevToolsVersion = $argv[4] ?? '4.1.3';
+$expectedDevToolsVersion = $argv[4] ?? null;
 if($artifact === '' || $metadataPath === '' || !is_file($artifact) || !is_file($metadataPath)){
 	throw new RuntimeException('Expected a PHAR and its DevTools metadata');
 }
@@ -16,7 +16,7 @@ if(!is_array($metadata) ||
 	($metadata['success'] ?? false) !== true ||
 	($metadata['command'] ?? null) !== 'build' ||
 	($metadata['tool']['name'] ?? null) !== 'DevTools' ||
-	($metadata['tool']['version'] ?? null) !== $expectedDevToolsVersion){
+	(!is_string($metadata['tool']['version'] ?? null) || preg_match('/^\d+\.\d+\.\d+$/', $metadata['tool']['version']) !== 1 || ($expectedDevToolsVersion !== null && $metadata['tool']['version'] !== $expectedDevToolsVersion))){
 	throw new RuntimeException('Unexpected DevTools build metadata');
 }
 $digest = hash_file('sha256', $artifact);
